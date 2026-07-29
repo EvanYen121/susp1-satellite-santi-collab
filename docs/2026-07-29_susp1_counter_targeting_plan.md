@@ -44,15 +44,50 @@ Given a guide set, scanning SUSP1 is **seconds**, not cluster-hours. Frame-reduc
 
 **The bottleneck is guide-set coverage, not search.** Budget effort accordingly.
 
-### 1.2 Our census is nearly blind to the Enterobacteriaceae mobilome
-Of 1,921 arrays in `vipr_vrRNA_master_table.tsv`, only **10** come from
-Escherichia/Shigella/Salmonella/Enterobacteriaceae organisms. Phylum breakdown is
-Pseudomonadota 809, Actinomycetota 238, Bacillota 221.
+### 1.2 The 664 census contains no *Escherichia* at all — and neither flagship system
 
-**Consequence: a negative result from the existing census is not evidence of absence.**
-Fresh discovery over the E. coli mobilome is mandatory, not optional. This also compounds
-audit item **D5/X1** — the <20 kb discovery filter structurally excludes standalone small
-satellite contigs, which is *exactly* the carrier class we are hunting.
+Verified at document level in `Kenny'sVIPRs.geneious` (665 documents, **664 unique
+accessions** — this is the paper's census):
+
+| Query | Documents in the 664 |
+|---|---|
+| phiSUSP1 / NC_028808 / KT454805 | **0** |
+| *Escherichia*, any | **0** |
+| *Pseudomonas fulva* | **0** (26 other *Pseudomonas*) |
+| All Enterobacteriaceae | **2** — `MK295205.1` *Shigella* phage vB_SflM_004, `ON868915.1` *Salmonella* phage vB_SalM_SPJ41 |
+
+Beware a red herring: `grep SUSP` on the Geneious file returns 6 hits, but they are all
+PHASTER-style `note` qualifiers on vB_SflM_004's own CDSs (`vBSflM004_072/_079/_084`,
+"similar to PHAGE_Escher_phiSUSP1_NC_028808") — phiSUSP1 as an annotation *reference*, not
+a census entry.
+
+**Why:** SUSP1 and *P. fulva* were the BLASTp **seeds** for the clade and target analyses
+("The SUSP1 Vipr protein was used as a BLASTp query against NCBI NR ... resulting in 13 loci
+that define the SUSP1 clade"). The 664 is the output of the separate discovery pipeline. Seeds
+are not in the output. So this is by construction, not a data error.
+
+**Two consequences.**
+
+*For this project:* Arm A **cannot** find an E. coli satellite or prophage targeting SUSP1,
+because the census contains no E. coli elements to find. An empty Arm A carries essentially no
+information. Phase 3 is not the completeness arm, it is **the** arm. Compounded by audit
+**D5/X1** — the <20 kb discovery filter excludes standalone small satellite contigs, exactly
+the carrier class being hunted.
+
+*For the paper:* the 664-locus census and the wet-lab validation are **disjoint datasets** —
+they share zero loci. This strengthens audit item **O2** considerably: the two validated clades
+are not narrow slices *of* the census, they sit entirely outside it.
+
+### 1.2b Separate issue — 81 of the 664 contribute no array
+
+`vipr_vrRNA_master_table.tsv` holds 1,921 arrays across **583** accessions. Diffing against
+Kenny's 664: **81 (12.2%) present in Kenny contribute no array to the master table**, and 0 are
+in the master table but not Kenny. The 81 skew toward `BK` third-party-annotation accessions
+(36 of 84 BK dropped) with the remainder scattered across ~45 prefixes.
+
+Cause not established by the diff alone — either the extraction lost them, or those loci carry
+no annotated vrRNA. Worth resolving, because every census-wide statistic in the downstream work
+is computed over 583, not 664.
 
 ### 1.3 The highest-prior candidate is already named in the paper
 The Fig 4A satellite that SUSP1 targets with 18/20 vrRNAs. If that satellite encodes its own
@@ -115,10 +150,11 @@ plan Phase 3 for the cluster, Phases 1–2 run fine on the laptop.
    and reports 41 vrRNAs across the 13-locus clade. Our ≥6-unit scan found one 12-unit array;
    re-scan with the relaxed variant scaffold (YNNG[C/T]) and a 3-unit floor to catch short
    or degenerate arrays.
-3. **Resolve why phiSUSP1 is absent from the master table** (0 rows match SUSP1/KT454805/
-   NC_028808). At 90 kb it should clear the 20 kb filter. Either the census derives from the
-   authors' curated file which omitted it, or there's an accession-mapping gap. This is a
-   census-integrity question that affects how much Arm A's coverage can be trusted.
+3. ~~Resolve why phiSUSP1 is absent from the master table.~~ **Resolved — see §1.2.** phiSUSP1
+   is absent from Kenny's 664 itself, by construction: it was the BLASTp seed, not a discovery
+   hit. Nothing to fix here. The *remaining* open item is §1.2b (81 of 664 contribute no array),
+   which is a real integrity question and should be resolved before quoting any census-wide
+   statistic.
 4. **Build the decoy panel.** ~50 Enterobacteriaceae phages, 80–100 kb, GC-matched to SUSP1,
    pulled from INPHARED metadata. Freeze the list before looking at any results.
 

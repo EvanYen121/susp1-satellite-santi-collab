@@ -83,8 +83,11 @@ Key points if you read nothing else:
 
 1. **The compute problem inverts.** SUSP1 is only 90 kb, so "who targets SUSP1?" is seconds of
    compute given a guide set. The bottleneck is **guide-set coverage**, not search speed.
-2. **The existing census is Enterobacteriaceae-blind** — 10 of 1,921 arrays. A negative result
-   from it is *not* evidence of absence. Fresh discovery over the E. coli mobilome is mandatory.
+2. **phiSUSP1 is not in the paper's 664, and neither is *P. fulva*.** The 664 census contains
+   **zero *Escherichia*** documents and only 2 Enterobacteriaceae accessions. Both flagship
+   systems were BLASTp *seeds*, not discovery hits — so the census and the wet-lab validation
+   are disjoint datasets. An empty result from the existing census therefore carries almost no
+   information; fresh E. coli mobilome discovery is the whole game. See §1.2 of the plan.
 3. **Highest-prior candidate**: the Fig 4A satellite SUSP1 already targets. If it targets back,
    that's a reciprocal RNA-guided arms race.
 4. **Clonal self-targeting is the main false-positive source.** The SUSP1 clade is 13 loci at
