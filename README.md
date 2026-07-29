@@ -18,18 +18,62 @@ targets SUSP1?**, and whether the arms race is reciprocal.
 The accession is not printed anywhere in the preprint; it was identified from the methods'
 `SUSP1φ` naming and confirmed by locating the VIPR array in the deposited sequence.
 
-## SUSP1's own VIPR array (verified against NC_028808.2)
+## SUSP1's VIPR locus (verified against NC_028808.2)
 
-| Property | Value |
-|---|---|
-| Coordinates | 29,169–29,229, **minus strand** |
-| Units | 12, all 12 clean YNNGG |
-| NN series | `AT,AA,GT,TC,AA,GC,GG,AA,TA,TT,CT,GT` |
-| Target pattern | `ATNAANGTNTCNAANGCNGGNAANTANTTNCTNGT` |
-| Flanking CDS | `YP_009199429.1` (AVU07_agp039, 195 aa, "hypothetical"), same strand, 28,474–29,061 |
+Reproduce with `scripts/00_fetch_target.py` then `scripts/01_scan_arrays.py`.
 
-No YNNGG run of ≥6 units exists anywhere on the plus strand. Which CDS is *vipr* is **not yet
-confirmed** — 195 aa is small for a Cas7-like RAMP (~300 aa). See Phase 0 of the plan.
+**Two** confident vrRNA arrays, both on the **minus strand**, coordinates 1-based inclusive:
+
+| Array | Coords | Units | Scaffold | NN series |
+|---|---|---|---|---|
+| **vrRNA-A** | 27,890–27,969 | **16** | 14 clean YNNGG, 1 variant YNNG[T] (unit 4), 1 degenerate (unit 11) | `AA,TG,CT,GT,AA,TG,AA,GC,TT,GT,TT,CT,GC,CT,TT,AT` |
+| **vrRNA-B** | 29,170–29,229 | **12** | 12/12 clean YNNGG | `AT,AA,GT,TC,AA,GC,GG,AA,TA,TT,CT,GT` |
+
+Target patterns (period-3, skip base at index ≡ 2 mod 3):
+
+```
+vrRNA-A  AANTGNCTNGTNAANTGNAANGCNTTNGTNTTNCTNGCNCTNTTNAT
+vrRNA-B  ATNAANGTNTCNAANGCNGGNAANTANTTNCTNGT
+```
+
+### Locus architecture
+
+`YP_009199429.1` (AVU07_agp039, 195 aa, annotated "hypothetical") lies at 28,474–29,061 on the
+**same strand, between the two arrays**. Reading 5'→3' along the minus strand:
+
+```
+vrRNA-B (12u)  ->  YP_009199429.1  ->  vrRNA-A (16u)
+29,229-29,170      29,061-28,474       27,969-27,890
+```
+
+Array–gene–array is a coherent VIPR operon architecture and is strong circumstantial support for
+`YP_009199429.1` being *vipr*. Still **not confirmed** — 195 aa is small for a Cas7-like RAMP
+(~300 aa), so it needs an HMM/structure check (Phase 0.1).
+
+### Two things the scan settled
+
+**Array boundaries are parse-dependent — audit item R4, in the flagship system.** vrRNA-A is one
+16-unit array interrupted by a single broken unit (`TTTTG` at 27,915–27,919, pos3=T). A strict
+5-nt chainer reports it as *two* arrays of 10 and 5, with different NN series and therefore
+different predicted targets. `01_scan_arrays.py` bridges up to one bad unit and flags it in
+`degenerate_units` rather than silently trusting its NN.
+
+**Signal vs. noise is null-backed, not eyeballed.** With bridging and a 4-unit floor the scan
+returns 242 runs, almost all noise. A 20-replicate composition-matched shuffle separates them:
+
+| Units | Observed | Null mean | Verdict |
+|---|---|---|---|
+| 16 | 1 | 0.00 | **real** |
+| 12 | 1 | 0.00 | **real** |
+| 7 | 2 | 0.60 | not called (p ≈ 0.1) |
+| 6 | 3 | 4.70 | noise |
+| 5 | 24 | 36.15 | noise |
+| 4 | 211 | 246.90 | noise |
+
+So: exactly two arrays, and **nothing real on the plus strand** (best plus-strand run is 6 units,
+below null). Note the two 7-unit runs sit at 27,619–27,653 and 27,787–27,821 — immediately
+upstream of vrRNA-A. Suggestive of a decayed array extension, but the null does not support
+calling them, so they are left uncalled.
 
 ## Start here
 
