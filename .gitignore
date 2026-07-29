@@ -1,0 +1,97 @@
+# --- Large data / reference DBs: never commit ---
+data/*
+!data/.gitkeep
+results/*
+!results/.gitkeep
+!results/*.summary.tsv
+!results/*.summary.md
+
+# Sequence + alignment formats
+*.fa
+*.fna
+*.faa
+*.fasta
+*.fq
+*.fastq
+*.sam
+*.bam
+*.bai
+*.cram
+*.vcf
+*.bcf
+*.gb
+*.gbk
+*.genbank
+*.embl
+*.sto
+*.aln
+*.hmm
+*.h3?
+*.treefile
+*.nwk
+*.newick
+*.blastdb
+*.nin
+*.nhr
+*.nsq
+*.pin
+*.phr
+*.psq
+*.mmseqs*
+
+# Compressed archives
+*.gz
+*.bz2
+*.xz
+*.zip
+*.tar
+*.tgz
+
+# --- Unpublished manuscripts: must not be committed ---
+*.pdf
+*.docx
+*.pptx
+*.geneious
+*.backup
+
+# --- Cluster / job artifacts ---
+slurm-*.out
+*.sbatch.log
+logs/
+tmp/
+scratch/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# --- R ---
+.Rhistory
+.RData
+.Rproj.user/
+
+# --- OS / editor ---
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+*.swp
+*~
+.vscode/
+.idea/
+
+# --- Secrets ---
+.env
+.env.*
+*.key
+*.pem
+credentials*
